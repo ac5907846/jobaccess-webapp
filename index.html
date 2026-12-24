@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggregate and industry-specific job access in five Florida labor markets</title>
+<meta name="description" content="Where a ZIP Code Tabulation Area ranks on access to all jobs and on access to the jobs of one industry, for 20 industries in five Florida labor markets.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="data/planning.json?v=7" as="fetch" crossorigin>
+<link rel="preload" href="data/geometry.json?v=7" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body>
+<header class="top">
+  <h1>Aggregate and industry-specific job access</h1>
+  <p class="sub">565 ZIP Code Tabulation Areas in five Florida labor markets, 20 industries, 2012 to 2023</p>
+</header>
+
+<div class="controls" id="controls">
+  <div class="group" role="group" aria-label="Region" id="c-region"></div>
+  <div class="group" role="group" aria-label="Measure" id="c-measure"></div>
+  <form class="find" id="c-find" autocomplete="off">
+    <label for="c-zcta">ZCTA</label>
+    <input id="c-zcta" inputmode="numeric" maxlength="5" size="6" placeholder="33901" aria-describedby="c-note">
+    <span class="note" id="c-note" aria-live="polite"></span>
+  </form>
+</div>
+
+<main class="figure" id="p-figure">
+  <section class="panel" id="p-industries" aria-label="Industries">
+    <h2>Resident jobs by class</h2>
+    <p class="cap" id="ind-cap"></p>
+    <div class="indhead"><span>Industry</span><span></span><span>differs</span></div>
+    <div class="indlist" id="ind-list"></div>
+  </section>
+
+  <section class="panel center" id="p-map" aria-label="Map">
+    <div class="readout">
+      <h2 id="r-title">&nbsp;</h2>
+      <div class="stats">
+        <div class="stat"><b id="r-differ">&nbsp;</b><span>of the industry’s resident jobs are in a ZCTA whose two quintiles differ</span></div>
+        <div class="stat"><b id="r-two">&nbsp;</b><span>are in a ZCTA whose quintiles are two or more apart</span></div>
+        <div class="stat"><b id="r-rho">&nbsp;</b><span>rank correlation of the two measures</span></div>
+        <div class="stat"><b id="r-jobs">&nbsp;</b><span id="r-jobs-label">resident jobs</span></div>
+      </div>
+    </div>
+    <div class="mapbox" id="map">
+      <div class="boot" id="boot">Loading the map</div>
+      <button class="pill" id="tour" type="button" hidden>Pause</button>
+      <div class="scale" id="scale" hidden><i></i><span></span></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel" id="p-side" aria-label="Quintiles and one ZCTA">
+    <h2>ZCTAs by quintile of access</h2>
+    <p class="cap">number of ZCTAs; quintiles within the region</p>
+    <div id="matrix"></div>
+    <h2 id="pf-title">&nbsp;</h2>
+    <p class="cap" id="pf-cap"></p>
+    <div id="profile"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Access: jobs weighted by distance (scale 15 km), for all industries or for one. Quintiles within each region. Source: LODES 8 and boundary files, U.S. Census Bureau.</p>
+</footer>
+
+<div class="tip" id="tip" hidden></div>
+
+<script src="js/compute.js?v=7"></script>
+<script src="js/util.js?v=7"></script>
+<script src="js/map.js?v=7"></script>
+<script src="js/panels.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
+</body>
+</html>
