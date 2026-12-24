@@ -207,7 +207,7 @@
     window.addEventListener("hashchange", () => { if (readHash()) { stopTour(); render(false); } });
   }
 
-  const get = (name) => fetch(`data/${name}?v=7`).then((r) => { if (!r.ok) throw new Error(name); return r.json(); });
+  const get = (name) => fetch(`data/${name}?v=8`).then((r) => { if (!r.ok) throw new Error(name); return r.json(); });
   Promise.all([get("planning.json"), get("geometry.json")]).then(start).catch((e) => {
     $("boot").textContent = "The data could not be loaded";
     console.error(e);

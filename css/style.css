@@ -23,9 +23,9 @@ body { background: var(--page); color: var(--ink); font-size: 14px; line-height:
 h1, h2, p { margin: 0; }
 button, input { font: inherit; color: inherit; }
 
-.top { display: flex; align-items: baseline; gap: 16px; padding: 14px 20px 6px; }
-.top h1 { font-size: 19px; font-weight: 650; flex: none; }
-.top .sub { color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top { display: flex; flex-direction: column; gap: 2px; padding: 14px 20px 6px; }
+.top h1 { font-size: 19px; font-weight: 650; line-height: 1.25; }
+.top .sub { color: var(--muted); min-width: 0; }
 
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 6px 20px 10px; }
 .group { display: flex; flex-wrap: wrap; gap: 4px; }
